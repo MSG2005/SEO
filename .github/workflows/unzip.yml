@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract ZIP file
         run: |
-          ZIP_FILE=$(find . -type f -iname "Q_Dental_Complete_Master_Archive.zip" -print -quit)
+          ZIP_FILE=$(find . -type f -iname "Q_Dental_GitHub_Portfolio.zip" -print -quit)
 
           if [ -z "$ZIP_FILE" ]; then
             echo "ERROR: ZIP file not found"
