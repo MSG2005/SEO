@@ -1,0 +1,2 @@
+Master backup: GitHub_Portfolio contains prepared deliverables; 
+Private_Research_DO_NOT_UPLOAD contains original available uploads, including potentially identifying reviews and captured third-party content. Keep private. Public release requires manual review and permissions. PowerPoint is a faithful image-based conversion of the existing PDF, not editable text. Intermediate QA render folders excluded. Original filenames retained, including duplicates.
