@@ -1,0 +1,50 @@
+[
+  {
+    "id": "K01",
+    "prototype": "index.html",
+    "production_candidate": "https://qdental.in/",
+    "title": "Dental Clinic in Kukatpally, KPHB | Q Dental"
+  },
+  {
+    "id": "K02",
+    "prototype": "OurServices-AllTreatments-In-Kukatpally.html",
+    "production_candidate": "https://qdental.in/OurServices-AllTreatments-In-Kukatpally.html",
+    "title": "Dental treatments in Kukatpally | Q Dental"
+  },
+  {
+    "id": "K03",
+    "prototype": "Dental-Implants-Treatment-In-Kukatpally.html",
+    "production_candidate": "https://qdental.in/Dental-Implants-Treatment-In-Kukatpally.html",
+    "title": "Dental implants in Kukatpally | Q Dental"
+  },
+  {
+    "id": "K17",
+    "prototype": "about.html",
+    "production_candidate": "https://qdental.in/about.html",
+    "title": "About Q Dental | Q Dental"
+  },
+  {
+    "id": "K18",
+    "prototype": "contact-us.html",
+    "production_candidate": "https://qdental.in/contact-us.html",
+    "title": "Q Dental contact | Q Dental"
+  },
+  {
+    "id": "K19",
+    "prototype": "Appointment.html",
+    "production_candidate": "https://qdental.in/Appointment.html",
+    "title": "Request a Dental Appointment | Q Dental"
+  },
+  {
+    "id": "K20",
+    "prototype": "blog.html",
+    "production_candidate": "https://qdental.in/blog.html",
+    "title": "Q Dental dental health guides | Q Dental"
+  },
+  {
+    "id": "K21",
+    "prototype": "dental-implant-cost-in-kukatpally.html",
+    "production_candidate": "https://qdental.in/dental-implant-cost-in-kukatpally.html",
+    "title": "Dental implant cost in Hyderabad | Q Dental"
+  }
+]
