@@ -1,0 +1,7 @@
+'use strict';
+const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));}
+menu.addEventListener('click',()=>toggle(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus();}});
+const form=document.querySelector('#appointment');
+if(form){const treatment=document.querySelector('#treatment'),param=new URLSearchParams(location.search).get('treatment');if([...treatment.options].some(o=>o.value===param))treatment.value=param;form.addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#name'),phone=document.querySelector('#phone'),result=document.querySelector('#result');const errors=[[name,name.value.trim().length<2?'Enter a fictional name of at least two characters.':''],[phone,!/^(?:\+91[ -]?)?[6-9]\d{9}$/.test(phone.value.trim())?'Enter a fictional 10-digit Indian mobile number.':'']];for(const [field,msg] of errors){field.setAttribute('aria-invalid',String(!!msg));document.querySelector('#'+field.id+'-error').textContent=msg;}const invalid=errors.find(x=>x[1]);if(invalid){result.textContent='Please correct the highlighted fields.';result.className='error';invalid[0].focus();return;}result.textContent='Demo validation successful. No information was sent and no appointment was booked.';result.className='success';form.reset();result.focus();});}
