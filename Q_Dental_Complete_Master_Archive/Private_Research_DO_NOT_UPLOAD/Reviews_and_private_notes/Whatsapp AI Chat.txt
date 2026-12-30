@@ -1,0 +1,27 @@
+**The issue is in `blog.php`.** You entered the new description in Yoast on the WordPress site, but the public blog at `mahidharaprojects.com` uses a separate PHP template. [Line 719 of the supplied file](sandbox:/workspace/scratch/d6502e13446d/upload/blog%20%281%29.php:719) builds the meta description from the first 24 words of the WordPress excerpt. That explains why the SEO extension shows “Buying a home is not just about choosing a place to stay…”
+
+### What your developer should change
+
+In `public_html/blog.php`, replace the `$metaDescription` assignment near line 718 with this:
+
+```php
+$metaDescription = 'Real estate insights, project updates and investment guidance from Mahidhara Projects.';
+
+if ($isDetail && $post !== null) {
+    $yoastDescription = trim((string) ($post['yoast_head_json']['description'] ?? ''));
+
+    $metaDescription = $yoastDescription !== ''
+        ? $yoastDescription
+        : excerptText((string) ($post['excerpt']['rendered'] ?? ''), 24);
+}
+```
+
+This makes the public article use the Yoast description when WordPress returns it and fall back to the excerpt for posts without one. Yoast exposes this field through the WordPress REST API. ([developer.yoast.com](https://developer.yoast.com/customization/apis/rest-api/?utm_source=chatgpt.com))
+
+### How to verify it
+
+1. Click **Save** in WordPress. Open the [REST API response for post 133](https://sienna-dotterel-656868.hostingersite.com/wp-json/wp/v2/posts/133) and confirm `yoast_head_json.description` contains “Explore nine reasons to buy a luxury villa in Patancheru…”
+2. After deploying the PHP change, clear the blog cache or allow its **two-minute** cache to expire.
+3. Open **View Page Source** on the public article and search for `name="description"`. Confirm there’s one description tag and it contains the new text.
+
+I confirmed the excerpt logic in the supplied PHP file. The live page source was unavailable to verify independently.
