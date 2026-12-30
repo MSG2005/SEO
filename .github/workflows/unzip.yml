@@ -1,0 +1,25 @@
+name: Unzip File
+on: workflow_dispatch
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Extract zip file
+        run: |
+          unzip your-file.zip -d extracted-files/
+          # Uncomment the line below if you want to delete the original zip file
+          # rm your-file.zip
+
+      - name: Commit and push extracted files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Extract zip contents"
+          git push
